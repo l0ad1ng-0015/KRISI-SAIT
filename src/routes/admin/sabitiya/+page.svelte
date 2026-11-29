@@ -5,8 +5,17 @@
 
 	let editing = $state(null); // null = list, {} = new, {id,...} = edit existing
 	let confirmDelete = $state(null);
+	let removeCoverImage = $state(false);
+	let newImagePreview = $state(null);
+
+	function onImageChange(e) {
+		const file = e.target.files?.[0];
+		newImagePreview = file ? URL.createObjectURL(file) : null;
+	}
 
 	function startNew() {
+		removeCoverImage = false;
+		newImagePreview = null;
 		editing = {
 			id: '',
 			num: '',
@@ -15,6 +24,7 @@
 			date: '',
 			event_date: '',
 			form_url: '',
+			cover_image: '',
 			gradient: 'linear-gradient(150deg,#d4bfc3 0%,#9e7a84 100%)',
 			paras: '',
 			details: '',
@@ -24,6 +34,8 @@
 	}
 
 	function startEdit(ev) {
+		removeCoverImage = false;
+		newImagePreview = null;
 		editing = {
 			...ev,
 			paras: (ev.paras ?? []).join('\n'),
@@ -57,10 +69,16 @@
 	<div class="card">
 		<h2 class="card-title">{editing.id ? 'Редактирай събитие' : 'Ново събитие'}</h2>
 
-		<form method="POST" action="?/save" use:enhance={() => { return ({ update }) => { update(); editing = null; }; }}>
+		<form
+			method="POST"
+			action="?/save"
+			enctype="multipart/form-data"
+			use:enhance={() => { return ({ update }) => { update(); editing = null; }; }}
+		>
 			{#if editing.id}
 				<input type="hidden" name="id" value={editing.id} />
 			{/if}
+			<input type="hidden" name="existing_cover_image" value={removeCoverImage ? '' : (editing.cover_image || '')} />
 
 			<div class="form-row">
 				<label class="field">
@@ -99,7 +117,27 @@
 			</label>
 
 			<label class="field">
-				<span>CSS градиент (за фон)</span>
+				<span>Снимка на корицата <small>(по избор)</small></span>
+				<input type="file" accept="image/*" name="cover_image_file" onchange={onImageChange} />
+			</label>
+
+			{#if newImagePreview}
+				<div class="image-preview">
+					<img src={newImagePreview} alt="Нова корица" />
+					<span class="image-preview__label">Нова снимка (ще се качи при запазване)</span>
+				</div>
+			{:else if editing.cover_image && !removeCoverImage}
+				<div class="image-preview">
+					<img src={editing.cover_image} alt="Текуща корица" />
+					<label class="image-preview__remove">
+						<input type="checkbox" bind:checked={removeCoverImage} />
+						<span>Премахни снимката</span>
+					</label>
+				</div>
+			{/if}
+
+			<label class="field">
+				<span>CSS градиент <small>(фон, ако няма качена снимка)</small></span>
 				<input type="text" name="gradient" value={editing.gradient} placeholder="linear-gradient(...)" />
 			</label>
 
@@ -132,7 +170,12 @@
 		<div class="event-list">
 			{#each data.events as ev}
 				<div class="event-row" class:inactive={!ev.is_active}>
-					<div class="event-swatch" style="background: {ev.gradient};"></div>
+					<div
+						class="event-swatch"
+						style={ev.cover_image
+							? `background-image: url('${ev.cover_image}'); background-size: cover; background-position: center;`
+							: `background: ${ev.gradient};`}
+					></div>
 					<div class="event-info">
 						<span class="event-num">{ev.num ?? ''}</span>
 						<strong>{ev.title}</strong>
@@ -267,6 +310,36 @@
 		font-size: 0.88rem;
 		color: #2a2524;
 	}
+	.image-preview {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 18px;
+		padding: 12px;
+		background: #fff;
+		border: 1px solid rgba(77,39,39,0.15);
+		border-radius: 10px;
+	}
+	.image-preview img {
+		width: 90px;
+		height: 68px;
+		object-fit: cover;
+		border-radius: 6px;
+		flex-shrink: 0;
+	}
+	.image-preview__label {
+		font-size: 0.82rem;
+		color: #4d7c5f;
+	}
+	.image-preview__remove {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+		font-size: 0.82rem;
+		color: #a33;
+		cursor: pointer;
+	}
+	.image-preview__remove input { width: auto; }
 	.form-actions {
 		display: flex;
 		gap: 12px;

@@ -1,15 +1,6 @@
 <script>
-	// Add new publications here. Each gets its own cover color and title.
-	// coverColor: any CSS color value for the book cover background.
-	const publications = [
-		// Example — replace with real article when ready:
-		// {
-		//   title: 'Заглавие на статията',
-		//   author: 'Кристина Дойчинова',
-		//   coverColor: '#c4a8b0',
-		//   href: '/publikacii/zaglavie-na-statiyata'
-		// }
-	];
+	let { data } = $props();
+	const publications = data.publications;
 </script>
 
 <svelte:head>
@@ -61,15 +52,15 @@
 			</div>
 		{:else}
 			<div class="pub-grid">
-				{#each publications as pub}
-					<a href={pub.href} class="pub-card">
-						<div class="pub-card__cover" style="background: {pub.coverColor};">
+				{#each publications as pub (pub.id)}
+					<svelte:element this={pub.href ? 'a' : 'div'} href={pub.href || undefined} class="pub-card">
+						<div class="pub-card__cover" style="background: {pub.cover_color};">
 							<p class="pub-card__title">{pub.title}</p>
 						</div>
 						<div class="pub-card__meta">
 							<span class="pub-card__author">{pub.author}</span>
 						</div>
-					</a>
+					</svelte:element>
 				{/each}
 			</div>
 		{/if}

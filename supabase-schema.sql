@@ -10,6 +10,7 @@ CREATE TABLE events (
   date        TEXT,
   event_date  DATE,
   form_url    TEXT,
+  cover_image TEXT,
   gradient    TEXT DEFAULT 'linear-gradient(150deg,#d4bfc3 0%,#9e7a84 100%)',
   is_active   BOOLEAN DEFAULT true,
   sort_order  INTEGER DEFAULT 0,
@@ -52,3 +53,8 @@ CREATE POLICY "Public read publications" ON publications FOR SELECT USING (is_ac
 
 -- MIGRATION — run this if the "events" table already exists without event_date:
 -- ALTER TABLE events ADD COLUMN IF NOT EXISTS event_date DATE;
+
+-- MIGRATION — run this if the "events" table already exists without cover_image:
+-- ALTER TABLE events ADD COLUMN IF NOT EXISTS cover_image TEXT;
+-- (the admin panel's storage bucket for event photos is created automatically
+-- on first upload — no extra Storage setup needed in the dashboard)

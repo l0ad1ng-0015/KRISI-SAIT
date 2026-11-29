@@ -1,5 +1,18 @@
 import { supabase } from '$lib/db.server.js';
 import { fail } from '@sveltejs/kit';
+import { randomUUID } from 'node:crypto';
+
+const BUCKET = 'event-images';
+let bucketReady = false;
+
+async function ensureBucket() {
+	if (bucketReady) return;
+	const { data: buckets } = await supabase.storage.listBuckets();
+	if (!buckets?.some((b) => b.name === BUCKET)) {
+		await supabase.storage.createBucket(BUCKET, { public: true });
+	}
+	bucketReady = true;
+}
 
 export async function load() {
 	const { data: events, error } = await supabase
@@ -16,6 +29,24 @@ export const actions = {
 		const data = await request.formData();
 		const id = data.get('id') || null;
 
+		let coverImage = data.get('existing_cover_image') || null;
+		const file = data.get('cover_image_file');
+
+		if (file instanceof File && file.size > 0) {
+			await ensureBucket();
+			const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+			const path = `${randomUUID()}.${ext}`;
+			const { error: uploadError } = await supabase.storage
+				.from(BUCKET)
+				.upload(path, file, { contentType: file.type || 'image/jpeg' });
+
+			if (uploadError) return fail(500, { error: 'Грешка при качване на снимка: ' + uploadError.message });
+
+			coverImage = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+		} else if (data.get('remove_cover_image') === 'on') {
+			coverImage = null;
+		}
+
 		const payload = {
 			num: data.get('num') || '',
 			type: data.get('type') || '',
@@ -23,6 +54,7 @@ export const actions = {
 			date: data.get('date') || '',
 			event_date: data.get('event_date') || null,
 			form_url: data.get('form_url') || '',
+			cover_image: coverImage,
 			gradient: data.get('gradient') || 'linear-gradient(150deg,#d4bfc3,#9e7a84)',
 			paras: splitLines(data.get('paras')),
 			details: splitLines(data.get('details')),

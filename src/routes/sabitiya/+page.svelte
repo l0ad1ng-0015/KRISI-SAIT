@@ -1,4 +1,6 @@
 <script>
+	import { coverStyle } from '$lib/eventCover.js';
+
 	let { data } = $props();
 
 	let tab = $state('upcoming');
@@ -64,7 +66,7 @@
 			<div class="event-grid">
 				{#each list as ev (ev.id)}
 					<a href="/sabitiya/{ev.id}" class="event-card">
-						<div class="event-card__cover" style="background: {ev.gradient};">
+						<div class="event-card__cover" style={coverStyle(ev)}>
 							{#if ev.num}<span class="event-card__num">{ev.num}</span>{/if}
 							<p class="event-card__title">{ev.title}</p>
 						</div>

@@ -1,4 +1,6 @@
 <script>
+	import { coverStyle } from '$lib/eventCover.js';
+
 	const FALLBACK_FORM_URL = 'https://forms.gle/WB5RfwZtX1hb3oyXA';
 
 	let { data } = $props();
@@ -17,7 +19,7 @@
 </svelte:head>
 
 <!-- DETAIL HERO -->
-<section class="detail-hero" style="background: {ev.gradient};">
+<section class="detail-hero" class:detail-hero--photo={!!ev.cover_image} style={coverStyle(ev)}>
 	<div class="detail-hero__inner container">
 		<a href="/sabitiya" class="back-link">← Всички събития</a>
 		<div class="detail-hero__meta-row">
@@ -92,11 +94,21 @@
 <style>
 	/* DETAIL HERO */
 	.detail-hero {
+		position: relative;
 		padding: calc(var(--nav-h) + 48px) 0 56px;
 		color: #fff;
 	}
 
+	.detail-hero--photo::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(0, 0, 0, 0.35) 0%, rgba(0, 0, 0, 0.55) 100%);
+	}
+
 	.detail-hero__inner {
+		position: relative;
+		z-index: 1;
 		max-width: 760px;
 	}
 

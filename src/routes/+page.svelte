@@ -1,4 +1,6 @@
 ﻿<script>
+	import { coverStyle } from '$lib/eventCover.js';
+
 	let { data } = $props();
 
 	const reviews = [
@@ -158,7 +160,7 @@
 			<div class="events-teaser-grid">
 				{#each data.upcomingEvents as ev (ev.id)}
 					<a href="/sabitiya/{ev.id}" class="event-teaser-card">
-						<div class="event-teaser-card__cover" style="background: {ev.gradient};">
+						<div class="event-teaser-card__cover" style={coverStyle(ev)}>
 							{#if ev.num}<span class="event-teaser-card__num">{ev.num}</span>{/if}
 							<p class="event-teaser-card__title">{ev.title}</p>
 						</div>
