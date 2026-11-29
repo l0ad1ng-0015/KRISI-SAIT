@@ -8,6 +8,7 @@ CREATE TABLE events (
   paras       TEXT[],
   details     TEXT[],
   date        TEXT,
+  event_date  DATE,
   form_url    TEXT,
   gradient    TEXT DEFAULT 'linear-gradient(150deg,#d4bfc3 0%,#9e7a84 100%)',
   is_active   BOOLEAN DEFAULT true,
@@ -48,3 +49,6 @@ CREATE POLICY "Public read webinars" ON webinars FOR SELECT USING (true);
 CREATE POLICY "Public read publications" ON publications FOR SELECT USING (is_active = true);
 
 -- Service role key bypasses RLS, so the admin panel (which uses service key) can write freely
+
+-- MIGRATION — run this if the "events" table already exists without event_date:
+-- ALTER TABLE events ADD COLUMN IF NOT EXISTS event_date DATE;

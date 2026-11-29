@@ -21,12 +21,12 @@
 </script>
 
 <svelte:head>
-	<title>За Кристина Дойчинова — Ментор в Себепознанието</title>
+	<title>За Кристина Дойчинова — Ментор</title>
 	<meta
 		name="description"
-		content="Кристина Дойчинова — ментор психо-емоционални динамики и себепознание. Близо 20 години работа с хора. Свободата започва със себепознанието."
+		content="Кристина Дойчинова — ментор психо-емоционални динамики. Близо 20 години работа с хора."
 	/>
-	<meta property="og:title" content="За Кристина Дойчинова — Ментор в Себепознанието" />
+	<meta property="og:title" content="За Кристина Дойчинова — Ментор" />
 	<meta
 		property="og:description"
 		content="Кристина Дойчинова — ментор психо-емоционални динамики и себепознание. Близо 20 години работа с хора. Свободата започва със себепознанието."
@@ -35,7 +35,7 @@
 	<meta property="og:image" content="https://kristinadoychinova.com/photos/za-kristina-hero.webp" />
 	<meta property="og:image:alt" content="Кристина Дойчинова" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="За Кристина Дойчинова — Ментор в Себепознанието" />
+	<meta name="twitter:title" content="За Кристина Дойчинова — Ментор" />
 	<meta
 		name="twitter:description"
 		content="Опознай Кристина Дойчинова — нейният път, подход и философия в менторската работа и психо-емоционалните динамики."
@@ -61,7 +61,7 @@
 				<span>Автор</span>
 			</div>
 			<h1>За<br /><em>Кристина</em></h1>
-			<p class="page-hero__desc">Ментор психо-емоционални динамики и себепознание</p>
+			<p class="page-hero__desc">Ментор психо-емоционални динамики</p>
 		</div>
 	</div>
 </section>
@@ -216,7 +216,7 @@
 	.page-hero__bg img {
 		width: 100%;
 		height: auto;
-		max-height: 500px;
+		max-height: 420px;
 		object-fit: cover;
 		object-position: center bottom;
 		display: block;
@@ -240,7 +240,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: calc(var(--nav-h) + 60px) 80px 80px;
+		padding: calc(var(--nav-h) + 44px) 80px 56px;
 		max-width: 580px;
 	}
 
@@ -485,6 +485,8 @@
 		color: var(--text-muted);
 		line-height: 1.8;
 		margin-bottom: 28px;
+		border-left: 2px solid var(--secondary);
+		padding-left: 24px;
 	}
 
 	.work__list-label {
@@ -516,10 +518,11 @@
 	.work__list li::before {
 		content: '';
 		position: absolute;
-		left: 0;
-		top: 0.7em;
-		width: 16px;
-		height: 1px;
+		left: 4px;
+		top: 0.6em;
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
 		background: var(--secondary);
 	}
 
@@ -567,7 +570,7 @@
 	}
 
 	.work__closing {
-		font-size: clamp(1rem, 1.6vw, 1.1rem);
+		font-size: clamp(1.15rem, 1.9vw, 1.35rem);
 		color: var(--text);
 		line-height: 1.9;
 		font-family: var(--heading-font);

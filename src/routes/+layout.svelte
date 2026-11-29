@@ -67,7 +67,7 @@
 			addressCountry: 'BG'
 		},
 		description:
-			'Ментор в себепознанието и психо-емоционалните динамики в София — индивидуални сесии, обучения и групова работа.',
+			'Ментор психо-емоционални динамики в София — индивидуални сесии, обучения и групова работа.',
 		knowsAbout: ['Психотерапия', 'Хипнотерапия', 'Медитация', 'Личностно развитие'],
 		sameAs: ['https://www.facebook.com/KristinaDoychinovaTherapy', 'https://www.instagram.com/kristina_doychinova']
 	});
@@ -84,10 +84,10 @@
 <svelte:head>
 	<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 	<link rel="canonical" href="https://kristinadoychinova.com{page.url.pathname}" />
-	<title>Кристина Дойчинова — Ментор в Себепознанието</title>
+	<title>Кристина Дойчинова — Ментор</title>
 	<meta
 		name="description"
-		content="Кристина Дойчинова — ментор в себепознанието и психо-емоционалните динамики. Индивидуални сесии, обучения и групова работа."
+		content="Кристина Дойчинова — ментор психо-емоционални динамики. Индивидуални сесии, обучения и групова работа."
 	/>
 	<!-- Open Graph defaults (pages override og:title and og:description) -->
 	<meta property="og:site_name" content="Кристина Дойчинова" />

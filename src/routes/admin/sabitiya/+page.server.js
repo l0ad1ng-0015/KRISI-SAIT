@@ -21,6 +21,7 @@ export const actions = {
 			type: data.get('type') || '',
 			title: data.get('title') || '',
 			date: data.get('date') || '',
+			event_date: data.get('event_date') || null,
 			form_url: data.get('form_url') || '',
 			gradient: data.get('gradient') || 'linear-gradient(150deg,#d4bfc3,#9e7a84)',
 			paras: splitLines(data.get('paras')),

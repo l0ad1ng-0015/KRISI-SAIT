@@ -103,9 +103,9 @@
 
 <svelte:head>
 	<title>Контакти — Запишете Среща | Кристина Дойчинова</title>
-	<meta name="description" content="Свържете се с Кристина Дойчинова — ментор в себепознанието. Запишете среща или задайте въпрос чрез контактната форма." />
+	<meta name="description" content="Свържете се с Кристина Дойчинова — ментор психо-емоционални динамики. Запишете среща или задайте въпрос чрез контактната форма." />
 	<meta property="og:title" content="Контакти — Запишете Среща | Кристина Дойчинова" />
-	<meta property="og:description" content="Свържете се с Кристина Дойчинова — ментор в себепознанието. Запишете среща или задайте въпрос чрез контактната форма." />
+	<meta property="og:description" content="Свържете се с Кристина Дойчинова — ментор психо-емоционални динамики. Запишете среща или задайте въпрос чрез контактната форма." />
 	<meta property="og:url" content="https://kristinadoychinova.com/kontakti" />
 	<meta property="og:image" content="https://kristinadoychinova.com/photos/kristina-presenting.webp" />
 	<meta property="og:image:alt" content="Свържи се с Кристина Дойчинова" />
@@ -113,7 +113,7 @@
 	<meta name="twitter:title" content="Контакти — Запишете Среща | Кристина Дойчинова" />
 	<meta
 		name="twitter:description"
-		content="Свържете се с Кристина Дойчинова — ментор в себепознанието. Запишете среща или задайте въпрос чрез контактната форма."
+		content="Свържете се с Кристина Дойчинова — ментор психо-емоционални динамики. Запишете среща или задайте въпрос чрез контактната форма."
 	/>
 	<meta name="twitter:image" content="https://kristinadoychinova.com/photos/kristina-presenting.webp" />
 </svelte:head>
@@ -271,7 +271,7 @@
 <style>
 	/* PAGE HERO */
 	.page-hero {
-		padding: calc(var(--nav-h) + 56px) 0 80px;
+		padding: calc(var(--nav-h) + 44px) 0 56px;
 		border-bottom: 1px solid var(--border);
 		text-align: center;
 	}

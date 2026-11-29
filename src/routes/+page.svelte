@@ -1,4 +1,6 @@
 ﻿<script>
+	let { data } = $props();
+
 	const reviews = [
 		{
 			text: 'Спомних си и приех миналото си и себе си. Осъзнах, че не съм счупена и сбъркана. Че с мен всичко е наред и съм свободна да съм си себе си без да търся нечие одобрение отвън. От теб научих какво е състрадание и самосъстрадание. Оказаха се много важни за моя път.',
@@ -35,24 +37,24 @@
 </script>
 
 <svelte:head>
-	<title>Кристина Дойчинова — Ментор в Себепознанието</title>
+	<title>Кристина Дойчинова — Ментор</title>
 	<meta
 		name="description"
-		content="Свободата започва със себепознанието. Кристина Дойчинова — ментор в себепознанието и психо-емоционалните динамики. Индивидуални срещи и групови събития."
+		content="Свободата започва със себепознанието. Кристина Дойчинова — ментор психо-емоционални динамики. Индивидуални срещи и групови събития."
 	/>
-	<meta property="og:title" content="Кристина Дойчинова — Ментор в Себепознанието" />
+	<meta property="og:title" content="Кристина Дойчинова — Ментор" />
 	<meta
 		property="og:description"
-		content="Свободата започва със себепознанието. Кристина Дойчинова — ментор в себепознанието и психо-емоционалните динамики. Индивидуални срещи и групови събития."
+		content="Свободата започва със себепознанието. Кристина Дойчинова — ментор психо-емоционални динамики. Индивидуални срещи и групови събития."
 	/>
 	<meta property="og:url" content="https://kristinadoychinova.com/" />
 	<meta property="og:image" content="https://kristinadoychinova.com/photos/hero.webp" />
-	<meta property="og:image:alt" content="Кристина Дойчинова — ментор в себепознанието" />
+	<meta property="og:image:alt" content="Кристина Дойчинова — ментор психо-емоционални динамики" />
 	<meta name="twitter:card" content="summary_large_image" />
-	<meta name="twitter:title" content="Кристина Дойчинова — Ментор в Себепознанието" />
+	<meta name="twitter:title" content="Кристина Дойчинова — Ментор" />
 	<meta
 		name="twitter:description"
-		content="Свободата започва със себепознанието. Кристина Дойчинова — ментор в себепознанието и психо-емоционалните динамики. Индивидуални срещи и групови събития."
+		content="Свободата започва със себепознанието. Кристина Дойчинова — ментор психо-емоционални динамики. Индивидуални срещи и групови събития."
 	/>
 	<meta name="twitter:image" content="https://kristinadoychinova.com/photos/hero.webp" />
 </svelte:head>
@@ -137,20 +139,37 @@
 	</div>
 </section>
 
-<!-- ПУБЛИКАЦИИ -->
+<!-- СЪБИТИЯ -->
 <section class="blog-section">
 	<div class="blog-section__inner container">
 		<div class="blog-section__header">
 			<div>
-				<p class="section-tag">Публикации</p>
-				<h2>Размисли и<br /><em>споделяне</em></h2>
+				<p class="section-tag">Събития</p>
+				<h2>Предстоящи<br /><em>срещи и уебинари</em></h2>
 			</div>
-			<a href="/spodeliane" class="blog-section__all">Виж всички →</a>
+			<a href="/sabitiya" class="blog-section__all">Виж всички →</a>
 		</div>
-		<div class="blog-section__empty">
-			<p>Скоро тук ще намериш статии и размисли от Кристина.</p>
-			<a href="/spodeliane" class="btn btn-outline">Споделяне</a>
-		</div>
+		{#if data.upcomingEvents.length === 0}
+			<div class="blog-section__empty">
+				<p>Скоро тук ще намериш предстоящи събития и уебинари.</p>
+				<a href="/sabitiya" class="btn btn-outline">Събития</a>
+			</div>
+		{:else}
+			<div class="events-teaser-grid">
+				{#each data.upcomingEvents as ev (ev.id)}
+					<a href="/sabitiya/{ev.id}" class="event-teaser-card">
+						<div class="event-teaser-card__cover" style="background: {ev.gradient};">
+							{#if ev.num}<span class="event-teaser-card__num">{ev.num}</span>{/if}
+							<p class="event-teaser-card__title">{ev.title}</p>
+						</div>
+						<div class="event-teaser-card__meta">
+							{#if ev.type}<span>{ev.type}</span>{/if}
+							{#if ev.date}<span>{ev.date}</span>{/if}
+						</div>
+					</a>
+				{/each}
+			</div>
+		{/if}
 	</div>
 </section>
 
@@ -476,6 +495,77 @@
 		color: var(--text);
 	}
 
+	/* EVENTS TEASER GRID */
+	.events-teaser-grid {
+		display: grid;
+		grid-template-columns: repeat(3, 1fr);
+		gap: 28px;
+	}
+
+	.event-teaser-card {
+		display: flex;
+		flex-direction: column;
+		text-decoration: none;
+		transition: transform 0.3s ease;
+	}
+
+	.event-teaser-card:hover {
+		transform: translateY(-4px);
+	}
+
+	.event-teaser-card__cover {
+		aspect-ratio: 4 / 3;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: 24px 22px;
+		position: relative;
+		overflow: hidden;
+		border-radius: var(--radius);
+	}
+
+	.event-teaser-card__cover::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(180deg, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.3) 100%);
+		pointer-events: none;
+	}
+
+	.event-teaser-card__num {
+		position: absolute;
+		top: 16px;
+		left: 18px;
+		font-family: var(--heading-font);
+		font-size: 1.2rem;
+		font-style: italic;
+		color: #fff;
+		opacity: 0.85;
+		z-index: 1;
+	}
+
+	.event-teaser-card__title {
+		font-family: var(--heading-font);
+		font-size: 1.2rem;
+		font-weight: 400;
+		color: #fff;
+		line-height: 1.25;
+		position: relative;
+		z-index: 1;
+	}
+
+	.event-teaser-card__meta {
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		gap: 10px;
+		padding: 12px 2px 0;
+		font-size: 0.72rem;
+		letter-spacing: 0.06em;
+		text-transform: uppercase;
+		color: var(--text-muted);
+	}
+
 	/* ======= ОТЗИВИ ======= */
 	.reviews-section {
 		padding: 90px 0 100px;
@@ -651,6 +741,11 @@
 			gap: 12px;
 		}
 
+		.events-teaser-grid {
+			grid-template-columns: repeat(2, 1fr);
+			gap: 20px;
+		}
+
 		.reviews-track {
 			grid-template-columns: 1fr;
 		}
@@ -659,6 +754,10 @@
 	@media (max-width: 640px) {
 		.services__inner {
 			max-width: 100%;
+		}
+
+		.events-teaser-grid {
+			grid-template-columns: 1fr;
 		}
 	}
 </style>

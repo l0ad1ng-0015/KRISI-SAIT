@@ -13,6 +13,7 @@
 			type: '',
 			title: '',
 			date: '',
+			event_date: '',
 			form_url: '',
 			gradient: 'linear-gradient(150deg,#d4bfc3 0%,#9e7a84 100%)',
 			paras: '',
@@ -81,10 +82,16 @@
 				<input type="text" name="title" value={editing.title} required placeholder="Заглавие на събитието" />
 			</label>
 
-			<label class="field">
-				<span>Дата / Място</span>
-				<input type="text" name="date" value={editing.date} placeholder="15–17 ноември 2025 · София" />
-			</label>
+			<div class="form-row">
+				<label class="field">
+					<span>Дата / Място <small>(текст за показване)</small></span>
+					<input type="text" name="date" value={editing.date} placeholder="15–17 ноември 2025 · София" />
+				</label>
+				<label class="field">
+					<span>Истинска дата <small>(за подреждане предстоящи/минали)</small></span>
+					<input type="date" name="event_date" value={editing.event_date} />
+				</label>
+			</div>
 
 			<label class="field">
 				<span>Google Form URL за регистрация</span>
@@ -130,6 +137,11 @@
 						<span class="event-num">{ev.num ?? ''}</span>
 						<strong>{ev.title}</strong>
 						{#if ev.date}<small>{ev.date}</small>{/if}
+						{#if ev.event_date}
+							<small class="event-when" class:event-when--past={new Date(ev.event_date) < new Date(new Date().toDateString())}>
+								{new Date(ev.event_date) < new Date(new Date().toDateString()) ? 'Минало' : 'Предстоящо'} · {ev.event_date}
+							</small>
+						{/if}
 					</div>
 					<div class="event-badges">
 						{#if !ev.is_active}<span class="badge badge--off">Скрито</span>{/if}
@@ -339,6 +351,12 @@
 	.event-info small {
 		font-size: 0.78rem;
 		color: #8a7f7c;
+	}
+	.event-when {
+		color: #4d7c5f !important;
+	}
+	.event-when--past {
+		color: #a39a96 !important;
 	}
 	.event-badges {
 		display: flex;

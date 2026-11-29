@@ -1,4 +1,5 @@
 import { json } from '@sveltejs/kit';
+import { env } from '$env/dynamic/private';
 
 export async function POST({ request }) {
 	const { email } = await request.json();
@@ -7,7 +8,7 @@ export async function POST({ request }) {
 		return json({ error: 'Невалиден имейл адрес.' }, { status: 400 });
 	}
 
-	const apiKey = process.env.MAILERLITE_API_KEY;
+	const apiKey = env.MAILERLITE_API_KEY;
 
 	const res = await fetch('https://connect.mailerlite.com/api/subscribers', {
 		method: 'POST',

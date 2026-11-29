@@ -1,5 +1,7 @@
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD;
-const ADMIN_SECRET = process.env.ADMIN_SECRET;
+import { env } from '$env/dynamic/private';
+
+const ADMIN_PASSWORD = env.ADMIN_PASSWORD;
+const ADMIN_SECRET = env.ADMIN_SECRET;
 
 const COOKIE = 'admin_session';
 const MAX_AGE = 60 * 60 * 8; // 8 hours

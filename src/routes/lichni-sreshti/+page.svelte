@@ -41,12 +41,12 @@
 	<title>Лични срещи — Кристина Дойчинова | Ментор</title>
 	<meta
 		name="description"
-		content="Индивидуални сесии с Кристина Дойчинова — ментор в себепознанието. Лична среща, онлайн сесия или медитативна сесия. Запишете своята сесия."
+		content="Индивидуални сесии с Кристина Дойчинова — ментор психо-емоционални динамики. Лична среща, онлайн сесия или медитативна сесия. Запишете своята сесия."
 	/>
 	<meta property="og:title" content="Лични срещи — Кристина Дойчинова | Ментор" />
 	<meta
 		property="og:description"
-		content="Индивидуални сесии с Кристина Дойчинова — ментор в себепознанието. Лична среща, онлайн сесия или медитативна сесия. Запишете своята сесия."
+		content="Индивидуални сесии с Кристина Дойчинова — ментор психо-емоционални динамики. Лична среща, онлайн сесия или медитативна сесия. Запишете своята сесия."
 	/>
 	<meta property="og:url" content="https://kristinadoychinova.com/lichni-sreshti" />
 	<meta property="og:image" content="https://kristinadoychinova.com/photos/lichni-sreshti.webp" />
@@ -55,7 +55,7 @@
 	<meta name="twitter:title" content="Лични срещи — Кристина Дойчинова | Ментор" />
 	<meta
 		name="twitter:description"
-		content="Индивидуални сесии с Кристина Дойчинова — ментор в себепознанието. Лична среща, онлайн сесия или медитативна сесия. Запишете своята сесия."
+		content="Индивидуални сесии с Кристина Дойчинова — ментор психо-емоционални динамики. Лична среща, онлайн сесия или медитативна сесия. Запишете своята сесия."
 	/>
 	<meta name="twitter:image" content="https://kristinadoychinova.com/photos/lichni-sreshti.webp" />
 </svelte:head>
@@ -165,7 +165,7 @@
 <style>
 	/* PAGE HERO — centered, no image */
 	.page-hero {
-		padding: calc(var(--nav-h) + 56px) 0 60px;
+		padding: calc(var(--nav-h) + 44px) 0 56px;
 		text-align: center;
 		border-bottom: 1px solid var(--border);
 	}
