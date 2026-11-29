@@ -216,7 +216,7 @@
 	.page-hero__bg img {
 		width: 100%;
 		height: auto;
-		max-height: 420px;
+		max-height: 500px;
 		object-fit: cover;
 		object-position: center bottom;
 		display: block;
@@ -240,7 +240,7 @@
 		display: flex;
 		flex-direction: column;
 		justify-content: center;
-		padding: calc(var(--nav-h) + 44px) 80px 56px;
+		padding: calc(var(--nav-h) + 60px) 80px 80px;
 		max-width: 580px;
 	}
 
