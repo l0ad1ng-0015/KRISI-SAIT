@@ -58,6 +58,10 @@ export const actions = {
 			gradient: data.get('gradient') || 'linear-gradient(150deg,#d4bfc3,#9e7a84)',
 			paras: splitLines(data.get('paras')),
 			details: splitLines(data.get('details')),
+			topic: data.get('topic') || '',
+			topic_paras: splitLines(data.get('topic_paras')),
+			description_paras: splitLines(data.get('description_paras')),
+			registration_note: data.get('registration_note') || '',
 			is_active: data.get('is_active') === 'on',
 			sort_order: Number(data.get('sort_order') || 0)
 		};

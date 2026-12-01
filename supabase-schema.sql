@@ -11,6 +11,10 @@ CREATE TABLE events (
   event_date  DATE,
   form_url    TEXT,
   cover_image TEXT,
+  topic              TEXT,       -- the "ТЕМА" question, e.g. "Какво разкриват..."
+  topic_paras        TEXT[],     -- short paragraphs under the topic question
+  description_paras  TEXT[],     -- the "ОПИСАНИЕ" paragraphs (often reused across webinars)
+  registration_note  TEXT,       -- short "РЕГИСТРАЦИЯ" practical blurb
   gradient    TEXT DEFAULT 'linear-gradient(150deg,#d4bfc3 0%,#9e7a84 100%)',
   is_active   BOOLEAN DEFAULT true,
   sort_order  INTEGER DEFAULT 0,
@@ -58,3 +62,10 @@ CREATE POLICY "Public read publications" ON publications FOR SELECT USING (is_ac
 -- ALTER TABLE events ADD COLUMN IF NOT EXISTS cover_image TEXT;
 -- (the admin panel's storage bucket for event photos is created automatically
 -- on first upload — no extra Storage setup needed in the dashboard)
+
+-- MIGRATION — run this if the "events" table already exists without the
+-- Тема/Описание/Регистрация fields (webinar page redesign):
+-- ALTER TABLE events ADD COLUMN IF NOT EXISTS topic TEXT;
+-- ALTER TABLE events ADD COLUMN IF NOT EXISTS topic_paras TEXT[];
+-- ALTER TABLE events ADD COLUMN IF NOT EXISTS description_paras TEXT[];
+-- ALTER TABLE events ADD COLUMN IF NOT EXISTS registration_note TEXT;

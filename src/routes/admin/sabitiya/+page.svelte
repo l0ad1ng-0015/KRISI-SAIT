@@ -13,13 +13,23 @@
 		newImagePreview = file ? URL.createObjectURL(file) : null;
 	}
 
+	const DEFAULT_DESCRIPTION = `„След близо 20 години практика като психотерапевт и водещ на обучения, отварям вратите към знание, което до този момент е било достъпно само за курсистите в нашите обучение.
+Уебинарите са посветени на теми, които присъстват в живота на всеки от нас - емоции, взаимоотношения, вътрешни конфликти, избори и повтарящи се житейски ситуации. Във всяка среща разглеждаме конкретна тема. Изследваме и отваряме психо-емоционалните динамики, свързани с нея, за да разберем по-дълбоко какво стои зад онова, което чувстваме, мислим и преживяваме.
+Знание, което ни помага да виждаме по-ясно себе си, да разпознаваме собствените си вътрешни процеси и да живеем с повече свобода, автентичност и вътрешен мир.
+Уебинарите започват с лекторска част, след която следва сесия с въпроси и отговори и практична част, която дава възможност за разглеждане на персонална динамика в реално време на един или повече участници.
+Те са идеални за всеки, който има любопитство и желание да развие по-задълбочено разбиране за човешкия вътрешен свят, себепознанието и пътя към вътрешна свобода и автентичност.
+Понякога една нова перспектива е достатъчна, за да промени начина, по който преживяваме цял аспект от живота си.`;
+
+	const DEFAULT_REGISTRATION_NOTE =
+		'Бутонът за регистрация ще Ви отведе към форма, която съдържа цялата необходима информация за участие в предстоящото събитие. Регистрацията затваря пет часа преди началото на уебинара.';
+
 	function startNew() {
 		removeCoverImage = false;
 		newImagePreview = null;
 		editing = {
 			id: '',
 			num: '',
-			type: '',
+			type: 'Онлайн',
 			title: '',
 			date: '',
 			event_date: '',
@@ -28,6 +38,10 @@
 			gradient: 'linear-gradient(150deg,#d4bfc3 0%,#9e7a84 100%)',
 			paras: '',
 			details: '',
+			topic: '',
+			topic_paras: '',
+			description_paras: DEFAULT_DESCRIPTION,
+			registration_note: DEFAULT_REGISTRATION_NOTE,
 			is_active: true,
 			sort_order: 0
 		};
@@ -39,7 +53,9 @@
 		editing = {
 			...ev,
 			paras: (ev.paras ?? []).join('\n'),
-			details: (ev.details ?? []).join('\n')
+			details: (ev.details ?? []).join('\n'),
+			topic_paras: (ev.topic_paras ?? []).join('\n'),
+			description_paras: (ev.description_paras ?? []).join('\n')
 		};
 	}
 
@@ -142,13 +158,50 @@
 			</label>
 
 			<label class="field">
-				<span>Параграфи <small>(всеки на нов ред)</small></span>
-				<textarea name="paras" rows="5" placeholder="Ред 1&#10;Ред 2&#10;Ред 3">{editing.paras}</textarea>
+				<span>Детайли / точки <small>(чипове, всяка на нов ред — напр. "90 минути", "Zoom")</small></span>
+				<textarea name="details" rows="2" placeholder="90 минути&#10;Zoom">{editing.details}</textarea>
+			</label>
+
+			<hr class="section-divider" />
+			<p class="section-label">ТЕМА</p>
+
+			<label class="field">
+				<span>Въпрос / заглавие на темата</span>
+				<input
+					type="text"
+					name="topic"
+					value={editing.topic}
+					placeholder={'„Какво разкриват предизвикателните отношения с ... за тяхната връзка?"'}
+				/>
 			</label>
 
 			<label class="field">
-				<span>Детайли / точки <small>(всяка на нов ред)</small></span>
-				<textarea name="details" rows="4" placeholder="3 дни интензивна работа&#10;Малка група">{editing.details}</textarea>
+				<span>Параграфи под темата <small>(всеки на нов ред)</small></span>
+				<textarea name="topic_paras" rows="4" placeholder="Ред 1&#10;Ред 2">{editing.topic_paras}</textarea>
+			</label>
+
+			<hr class="section-divider" />
+			<p class="section-label">ОПИСАНИЕ</p>
+
+			<label class="field">
+				<span>Описание <small>(всеки абзац на нов ред — обикновено е едно и също за всички уебинари)</small></span>
+				<textarea name="description_paras" rows="8">{editing.description_paras}</textarea>
+			</label>
+
+			<hr class="section-divider" />
+			<p class="section-label">РЕГИСТРАЦИЯ</p>
+
+			<label class="field">
+				<span>Бележка за регистрация</span>
+				<textarea name="registration_note" rows="2">{editing.registration_note}</textarea>
+			</label>
+
+			<hr class="section-divider" />
+			<p class="section-label">ПО ИЗБОР <small>(за по-стари/прости събития без Тема/Описание)</small></p>
+
+			<label class="field">
+				<span>Прости параграфи <small>(всеки на нов ред — показват се само ако няма Тема/Описание)</small></span>
+				<textarea name="paras" rows="3" placeholder="Ред 1&#10;Ред 2">{editing.paras}</textarea>
 			</label>
 
 			<label class="field field--check">
@@ -340,6 +393,25 @@
 		cursor: pointer;
 	}
 	.image-preview__remove input { width: auto; }
+	.section-divider {
+		border: none;
+		border-top: 1px solid rgba(77,39,39,0.14);
+		margin: 24px 0 16px;
+	}
+	.section-label {
+		font-size: 0.72rem;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: #4d2727;
+		font-weight: 600;
+		margin-bottom: 14px;
+	}
+	.section-label small {
+		text-transform: none;
+		letter-spacing: 0;
+		font-weight: 400;
+		color: #8a7f7c;
+	}
 	.form-actions {
 		display: flex;
 		gap: 12px;
