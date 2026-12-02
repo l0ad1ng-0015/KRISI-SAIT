@@ -160,14 +160,23 @@
 			<div class="events-teaser-grid">
 				{#each data.upcomingEvents as ev (ev.id)}
 					<a href="/sabitiya/{ev.id}" class="event-teaser-card">
-						<div class="event-teaser-card__cover" style={coverStyle(ev)}>
-							{#if ev.num}<span class="event-teaser-card__num">{ev.num}</span>{/if}
-							<p class="event-teaser-card__title">{ev.title}</p>
+						<div
+							class="event-teaser-card__cover"
+							class:event-teaser-card__cover--photo={!!ev.cover_image}
+							style={coverStyle(ev)}
+						>
+							{#if !ev.cover_image}
+								{#if ev.num}<span class="event-teaser-card__num">{ev.num}</span>{/if}
+								<p class="event-teaser-card__title">{ev.title}</p>
+							{/if}
 						</div>
 						<div class="event-teaser-card__meta">
 							{#if ev.type}<span>{ev.type}</span>{/if}
 							{#if ev.date}<span>{ev.date}</span>{/if}
 						</div>
+						{#if ev.cover_image}
+							<p class="event-teaser-card__title event-teaser-card__title--below">{ev.title}</p>
+						{/if}
 					</a>
 				{/each}
 			</div>
@@ -534,6 +543,15 @@
 		pointer-events: none;
 	}
 
+	.event-teaser-card__cover--photo {
+		aspect-ratio: 16 / 9;
+		padding: 0;
+	}
+
+	.event-teaser-card__cover--photo::before {
+		display: none;
+	}
+
 	.event-teaser-card__num {
 		position: absolute;
 		top: 16px;
@@ -554,6 +572,11 @@
 		line-height: 1.25;
 		position: relative;
 		z-index: 1;
+	}
+
+	.event-teaser-card__title--below {
+		color: var(--text);
+		margin-top: 6px;
 	}
 
 	.event-teaser-card__meta {

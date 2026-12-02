@@ -66,14 +66,19 @@
 			<div class="event-grid">
 				{#each list as ev (ev.id)}
 					<a href="/sabitiya/{ev.id}" class="event-card">
-						<div class="event-card__cover" style={coverStyle(ev)}>
-							{#if ev.num}<span class="event-card__num">{ev.num}</span>{/if}
-							<p class="event-card__title">{ev.title}</p>
+						<div class="event-card__cover" class:event-card__cover--photo={!!ev.cover_image} style={coverStyle(ev)}>
+							{#if !ev.cover_image}
+								{#if ev.num}<span class="event-card__num">{ev.num}</span>{/if}
+								<p class="event-card__title">{ev.title}</p>
+							{/if}
 						</div>
 						<div class="event-card__meta">
 							{#if ev.type}<span class="event-card__type">{ev.type}</span>{/if}
 							{#if ev.date}<span class="event-card__date">{ev.date}</span>{/if}
 						</div>
+						{#if ev.cover_image}
+							<p class="event-card__title event-card__title--below">{ev.title}</p>
+						{/if}
 					</a>
 				{/each}
 			</div>
@@ -262,6 +267,15 @@
 		pointer-events: none;
 	}
 
+	.event-card__cover--photo {
+		aspect-ratio: 16 / 9;
+		padding: 0;
+	}
+
+	.event-card__cover--photo::before {
+		display: none;
+	}
+
 	.event-card__num {
 		position: absolute;
 		top: 18px;
@@ -282,6 +296,11 @@
 		line-height: 1.25;
 		position: relative;
 		z-index: 1;
+	}
+
+	.event-card__title--below {
+		color: var(--text);
+		margin-top: 6px;
 	}
 
 	.event-card__meta {
