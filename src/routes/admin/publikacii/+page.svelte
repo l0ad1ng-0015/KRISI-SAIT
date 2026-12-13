@@ -79,6 +79,7 @@
 			<label class="field">
 				<span>URL / Линк (Amazon, Ciela и др.)</span>
 				<input type="url" name="href" value={editing.href} placeholder="https://..." />
+				<small class="field-hint">Ако оставиш това поле празно, картата на сайта няма да е кликаема.</small>
 			</label>
 
 			<label class="field">
@@ -213,6 +214,7 @@
 	.field--check { flex-direction: row; align-items: center; gap: 10px; }
 	.field--check input { width: auto; }
 	.field--check span { text-transform: none; letter-spacing: 0; font-size: 0.88rem; color: #2a2524; }
+	.field-hint { text-transform: none; letter-spacing: 0; font-size: 0.74rem; color: #a33; font-style: italic; }
 	.form-actions { display: flex; gap: 12px; margin-top: 8px; }
 	.btn-save { padding: 11px 28px; background: #4d2727; color: #fff; border: none; border-radius: 8px; font-size: 0.82rem; cursor: pointer; transition: background 0.2s; }
 	.btn-save:hover { background: #3d1f1f; }
