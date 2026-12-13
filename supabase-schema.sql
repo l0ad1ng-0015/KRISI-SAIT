@@ -36,6 +36,7 @@ CREATE TABLE publications (
   title         TEXT NOT NULL,
   author        TEXT DEFAULT 'Кристина Дойчинова',
   cover_color   TEXT DEFAULT '#c4a8b0',
+  cover_image   TEXT,       -- uploaded cover photo (overrides cover_color when set)
   href          TEXT,       -- optional external link (e.g. Amazon/Ciela for a book)
   excerpt       TEXT,       -- short teaser shown on the card
   content_paras TEXT[],     -- article body paragraphs, rendered on /spodeliane/[id]
@@ -74,3 +75,7 @@ CREATE POLICY "Public read publications" ON publications FOR SELECT USING (is_ac
 -- MIGRATION — run this if the "publications" table already exists without
 -- content_paras (Споделяне became an in-site blog instead of an external link):
 -- ALTER TABLE publications ADD COLUMN IF NOT EXISTS content_paras TEXT[];
+
+-- MIGRATION — run this if the "publications" table already exists without
+-- cover_image (photo cover upload for publications):
+-- ALTER TABLE publications ADD COLUMN IF NOT EXISTS cover_image TEXT;

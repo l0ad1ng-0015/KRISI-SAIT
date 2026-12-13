@@ -1,4 +1,6 @@
 <script>
+	import { pubCoverStyle } from '$lib/eventCover.js';
+
 	let { data } = $props();
 	const publications = data.publications;
 </script>
@@ -54,12 +56,17 @@
 			<div class="pub-grid">
 				{#each publications as pub (pub.id)}
 					<a href="/spodeliane/{pub.id}" class="pub-card">
-						<div class="pub-card__cover" style="background: {pub.cover_color};">
-							<p class="pub-card__title">{pub.title}</p>
+						<div class="pub-card__cover" class:pub-card__cover--photo={!!pub.cover_image} style={pubCoverStyle(pub)}>
+							{#if !pub.cover_image}
+								<p class="pub-card__title">{pub.title}</p>
+							{/if}
 						</div>
 						<div class="pub-card__meta">
 							<span class="pub-card__author">{pub.author}</span>
 						</div>
+						{#if pub.cover_image}
+							<p class="pub-card__title pub-card__title--below">{pub.title}</p>
+						{/if}
 						{#if pub.excerpt}<p class="pub-card__excerpt">{pub.excerpt}</p>{/if}
 					</a>
 				{/each}
@@ -195,6 +202,7 @@
 		padding: 36px 28px;
 		position: relative;
 		overflow: hidden;
+		border-radius: var(--radius);
 	}
 
 	.pub-card__cover::before {
@@ -203,6 +211,14 @@
 		inset: 0;
 		background: linear-gradient(160deg, rgba(255,255,255,0.08) 0%, transparent 60%);
 		pointer-events: none;
+	}
+
+	.pub-card__cover--photo {
+		padding: 0;
+	}
+
+	.pub-card__cover--photo::before {
+		display: none;
 	}
 
 	.pub-card__title {
@@ -215,6 +231,12 @@
 		line-height: 1.35;
 		position: relative;
 		z-index: 1;
+	}
+
+	.pub-card__title--below {
+		color: var(--text);
+		text-align: left;
+		margin-top: 6px;
 	}
 
 	/* Meta below cover */

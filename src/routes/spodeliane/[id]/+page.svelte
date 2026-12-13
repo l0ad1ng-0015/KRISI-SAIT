@@ -1,4 +1,6 @@
 <script>
+	import { pubCoverStyle } from '$lib/eventCover.js';
+
 	let { data } = $props();
 	const pub = data.pub;
 
@@ -16,7 +18,7 @@
 </svelte:head>
 
 <!-- BANNER -->
-<section class="banner" style="background: {pub.cover_color};"></section>
+<section class="banner" style={pubCoverStyle(pub)}></section>
 
 <!-- HEAD -->
 <section class="detail-head">

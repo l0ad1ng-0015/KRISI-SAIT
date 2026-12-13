@@ -5,13 +5,23 @@
 
 	let editing = $state(null);
 	let confirmDelete = $state(null);
+	let removeCoverImage = $state(false);
+	let newImagePreview = $state(null);
+
+	function onImageChange(e) {
+		const file = e.target.files?.[0];
+		newImagePreview = file ? URL.createObjectURL(file) : null;
+	}
 
 	function startNew() {
+		removeCoverImage = false;
+		newImagePreview = null;
 		editing = {
 			id: '',
 			title: '',
 			author: 'Кристина Дойчинова',
 			cover_color: '#c4a8b0',
+			cover_image: '',
 			href: '',
 			excerpt: '',
 			content_paras: [],
@@ -21,6 +31,8 @@
 	}
 
 	function startEdit(pub) {
+		removeCoverImage = false;
+		newImagePreview = null;
 		editing = { ...pub };
 	}
 
@@ -49,10 +61,16 @@
 	<div class="card">
 		<h2 class="card-title">{editing.id ? 'Редактирай публикация' : 'Нова публикация'}</h2>
 
-		<form method="POST" action="?/save" use:enhance={() => { return ({ update }) => { update(); editing = null; }; }}>
+		<form
+			method="POST"
+			action="?/save"
+			enctype="multipart/form-data"
+			use:enhance={() => { return ({ update }) => { update(); editing = null; }; }}
+		>
 			{#if editing.id}
 				<input type="hidden" name="id" value={editing.id} />
 			{/if}
+			<input type="hidden" name="existing_cover_image" value={removeCoverImage ? '' : (editing.cover_image || '')} />
 
 			<label class="field">
 				<span>Заглавие</span>
@@ -65,7 +83,7 @@
 					<input type="text" name="author" value={editing.author} placeholder="Кристина Дойчинова" />
 				</label>
 				<label class="field field--color">
-					<span>Цвят на корицата</span>
+					<span>Цвят на корицата <small>(ако няма снимка)</small></span>
 					<div class="color-row">
 						<input type="color" name="cover_color" value={editing.cover_color} />
 						<input type="text" name="cover_color_text" value={editing.cover_color} style="flex:1" readonly />
@@ -76,6 +94,26 @@
 					<input type="number" name="sort_order" value={editing.sort_order} min="0" />
 				</label>
 			</div>
+
+			<label class="field">
+				<span>Снимка на корицата <small>(по избор)</small></span>
+				<input type="file" accept="image/*" name="cover_image_file" onchange={onImageChange} />
+			</label>
+
+			{#if newImagePreview}
+				<div class="image-preview">
+					<img src={newImagePreview} alt="Нова корица" />
+					<span class="image-preview__label">Нова снимка (ще се качи при запазване)</span>
+				</div>
+			{:else if editing.cover_image && !removeCoverImage}
+				<div class="image-preview">
+					<img src={editing.cover_image} alt="Текуща корица" />
+					<label class="image-preview__remove">
+						<input type="checkbox" bind:checked={removeCoverImage} />
+						<span>Премахни снимката</span>
+					</label>
+				</div>
+			{/if}
 
 			<label class="field">
 				<span>Кратко описание / откъс</span>
@@ -112,7 +150,12 @@
 		<div class="pub-list">
 			{#each data.pubs as pub}
 				<div class="pub-row" class:inactive={!pub.is_active}>
-					<div class="pub-swatch" style="background: {pub.cover_color};"></div>
+					<div
+						class="pub-swatch"
+						style={pub.cover_image
+							? `background-image: url('${pub.cover_image}'); background-size: cover; background-position: center;`
+							: `background: ${pub.cover_color};`}
+					></div>
 					<div class="pub-info">
 						<strong>{pub.title}</strong>
 						<small>{pub.author}</small>
@@ -223,6 +266,26 @@
 	.field--check span { text-transform: none; letter-spacing: 0; font-size: 0.88rem; color: #2a2524; }
 	.field-hint { text-transform: none; letter-spacing: 0; font-size: 0.74rem; color: #a33; font-style: italic; }
 	.field-hint--muted { color: #8a7f7c; }
+	.image-preview {
+		display: flex;
+		align-items: center;
+		gap: 16px;
+		margin-bottom: 18px;
+		padding: 12px;
+		background: #fff;
+		border: 1px solid rgba(77,39,39,0.15);
+		border-radius: 10px;
+	}
+	.image-preview img {
+		width: 90px;
+		height: 68px;
+		object-fit: cover;
+		border-radius: 6px;
+		flex-shrink: 0;
+	}
+	.image-preview__label { font-size: 0.82rem; color: #4d7c5f; }
+	.image-preview__remove { display: flex; align-items: center; gap: 8px; font-size: 0.82rem; color: #a33; cursor: pointer; }
+	.image-preview__remove input { width: auto; }
 	.form-actions { display: flex; gap: 12px; margin-top: 8px; }
 	.btn-save { padding: 11px 28px; background: #4d2727; color: #fff; border: none; border-radius: 8px; font-size: 0.82rem; cursor: pointer; transition: background 0.2s; }
 	.btn-save:hover { background: #3d1f1f; }

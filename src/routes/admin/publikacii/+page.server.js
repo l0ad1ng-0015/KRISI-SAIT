@@ -1,5 +1,18 @@
 import { supabase } from '$lib/db.server.js';
 import { fail } from '@sveltejs/kit';
+import { randomUUID } from 'node:crypto';
+
+const BUCKET = 'publication-images';
+let bucketReady = false;
+
+async function ensureBucket() {
+	if (bucketReady) return;
+	const { data: buckets } = await supabase.storage.listBuckets();
+	if (!buckets?.some((b) => b.name === BUCKET)) {
+		await supabase.storage.createBucket(BUCKET, { public: true });
+	}
+	bucketReady = true;
+}
 
 export async function load() {
 	const { data: pubs, error } = await supabase
@@ -16,10 +29,29 @@ export const actions = {
 		const data = await request.formData();
 		const id = data.get('id') || null;
 
+		let coverImage = data.get('existing_cover_image') || null;
+		const file = data.get('cover_image_file');
+
+		if (file instanceof File && file.size > 0) {
+			await ensureBucket();
+			const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+			const path = `${randomUUID()}.${ext}`;
+			const { error: uploadError } = await supabase.storage
+				.from(BUCKET)
+				.upload(path, file, { contentType: file.type || 'image/jpeg' });
+
+			if (uploadError) return fail(500, { error: 'Грешка при качване на снимка: ' + uploadError.message });
+
+			coverImage = supabase.storage.from(BUCKET).getPublicUrl(path).data.publicUrl;
+		} else if (data.get('remove_cover_image') === 'on') {
+			coverImage = null;
+		}
+
 		const payload = {
 			title: data.get('title') || '',
 			author: data.get('author') || 'Кристина Дойчинова',
 			cover_color: data.get('cover_color') || '#c4a8b0',
+			cover_image: coverImage,
 			href: data.get('href') || '',
 			excerpt: data.get('excerpt') || '',
 			content_paras: splitParas(data.get('content_paras')),

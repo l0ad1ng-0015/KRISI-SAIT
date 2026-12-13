@@ -4,3 +4,10 @@ export function coverStyle(ev) {
 	}
 	return `background: ${ev.gradient};`;
 }
+
+export function pubCoverStyle(pub) {
+	if (pub.cover_image) {
+		return `background-image: url('${pub.cover_image}'); background-size: cover; background-position: center;`;
+	}
+	return `background: ${pub.cover_color};`;
+}
