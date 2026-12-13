@@ -53,14 +53,15 @@
 		{:else}
 			<div class="pub-grid">
 				{#each publications as pub (pub.id)}
-					<svelte:element this={pub.href ? 'a' : 'div'} href={pub.href || undefined} class="pub-card">
+					<a href="/spodeliane/{pub.id}" class="pub-card">
 						<div class="pub-card__cover" style="background: {pub.cover_color};">
 							<p class="pub-card__title">{pub.title}</p>
 						</div>
 						<div class="pub-card__meta">
 							<span class="pub-card__author">{pub.author}</span>
 						</div>
-					</svelte:element>
+						{#if pub.excerpt}<p class="pub-card__excerpt">{pub.excerpt}</p>{/if}
+					</a>
 				{/each}
 			</div>
 		{/if}
@@ -228,6 +229,17 @@
 		letter-spacing: 0.16em;
 		text-transform: uppercase;
 		color: var(--text-muted);
+	}
+
+	.pub-card__excerpt {
+		font-size: 0.85rem;
+		color: var(--text-muted);
+		line-height: 1.7;
+		margin-top: 10px;
+		display: -webkit-box;
+		-webkit-line-clamp: 3;
+		-webkit-box-orient: vertical;
+		overflow: hidden;
 	}
 
 	/* RESPONSIVE */

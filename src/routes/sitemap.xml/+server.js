@@ -36,9 +36,18 @@ export async function GET() {
 		urlEntry(`${SITE}/sabitiya/${e.id}`, (e.created_at ?? today).slice(0, 10), 'monthly', '0.6')
 	);
 
+	const { data: pubs } = await supabase
+		.from('publications')
+		.select('id, created_at')
+		.eq('is_active', true);
+
+	const pubEntries = (pubs ?? []).map((p) =>
+		urlEntry(`${SITE}/spodeliane/${p.id}`, (p.created_at ?? today).slice(0, 10), 'monthly', '0.6')
+	);
+
 	const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${[...staticEntries, ...eventEntries].join('\n')}
+${[...staticEntries, ...eventEntries, ...pubEntries].join('\n')}
 </urlset>
 `;
 

@@ -32,15 +32,16 @@ CREATE TABLE webinars (
 );
 
 CREATE TABLE publications (
-  id          UUID DEFAULT gen_random_uuid() PRIMARY KEY,
-  title       TEXT NOT NULL,
-  author      TEXT DEFAULT 'Кристина Дойчинова',
-  cover_color TEXT DEFAULT '#c4a8b0',
-  href        TEXT,
-  excerpt     TEXT,
-  is_active   BOOLEAN DEFAULT true,
-  sort_order  INTEGER DEFAULT 0,
-  created_at  TIMESTAMPTZ DEFAULT NOW()
+  id            UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  title         TEXT NOT NULL,
+  author        TEXT DEFAULT 'Кристина Дойчинова',
+  cover_color   TEXT DEFAULT '#c4a8b0',
+  href          TEXT,       -- optional external link (e.g. Amazon/Ciela for a book)
+  excerpt       TEXT,       -- short teaser shown on the card
+  content_paras TEXT[],     -- article body paragraphs, rendered on /spodeliane/[id]
+  is_active     BOOLEAN DEFAULT true,
+  sort_order    INTEGER DEFAULT 0,
+  created_at    TIMESTAMPTZ DEFAULT NOW()
 );
 
 -- Enable Row Level Security (optional but recommended)
@@ -69,3 +70,7 @@ CREATE POLICY "Public read publications" ON publications FOR SELECT USING (is_ac
 -- ALTER TABLE events ADD COLUMN IF NOT EXISTS topic_paras TEXT[];
 -- ALTER TABLE events ADD COLUMN IF NOT EXISTS description_paras TEXT[];
 -- ALTER TABLE events ADD COLUMN IF NOT EXISTS registration_note TEXT;
+
+-- MIGRATION — run this if the "publications" table already exists without
+-- content_paras (Споделяне became an in-site blog instead of an external link):
+-- ALTER TABLE publications ADD COLUMN IF NOT EXISTS content_paras TEXT[];

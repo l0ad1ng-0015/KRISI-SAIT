@@ -22,6 +22,7 @@ export const actions = {
 			cover_color: data.get('cover_color') || '#c4a8b0',
 			href: data.get('href') || '',
 			excerpt: data.get('excerpt') || '',
+			content_paras: splitParas(data.get('content_paras')),
 			is_active: data.get('is_active') === 'on',
 			sort_order: Number(data.get('sort_order') || 0)
 		};
@@ -45,3 +46,11 @@ export const actions = {
 		if (error) return fail(500, { error: error.message });
 	}
 };
+
+function splitParas(val) {
+	if (!val) return [];
+	return String(val)
+		.split(/\n\s*\n/)
+		.map((p) => p.trim())
+		.filter(Boolean);
+}

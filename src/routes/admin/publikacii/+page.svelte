@@ -14,6 +14,7 @@
 			cover_color: '#c4a8b0',
 			href: '',
 			excerpt: '',
+			content_paras: [],
 			is_active: true,
 			sort_order: 0
 		};
@@ -77,14 +78,20 @@
 			</div>
 
 			<label class="field">
-				<span>URL / Линк (Amazon, Ciela и др.)</span>
-				<input type="url" name="href" value={editing.href} placeholder="https://..." />
-				<small class="field-hint">Ако оставиш това поле празно, картата на сайта няма да е кликаема.</small>
+				<span>Кратко описание / откъс</span>
+				<textarea name="excerpt" rows="3" placeholder="Кратко описание, показва се на картата преди клик...">{editing.excerpt}</textarea>
 			</label>
 
 			<label class="field">
-				<span>Кратко описание / откъс</span>
-				<textarea name="excerpt" rows="4" placeholder="Кратко описание на публикацията...">{editing.excerpt}</textarea>
+				<span>Съдържание на статията</span>
+				<textarea name="content_paras" rows="12" placeholder="Текстът на статията. Раздели абзаците с празен ред между тях.">{(editing.content_paras ?? []).join('\n\n')}</textarea>
+				<small class="field-hint field-hint--muted">Всеки абзац, разделен с празен ред. Това е съдържанието, което се показва вътре в сайта.</small>
+			</label>
+
+			<label class="field">
+				<span>Външен линк (по избор — Amazon, Ciela и др.)</span>
+				<input type="url" name="href" value={editing.href} placeholder="https://..." />
+				<small class="field-hint field-hint--muted">По избор. Статията се отваря вътре в сайта независимо от това поле — тук само ако искаш и допълнителен линк навън.</small>
 			</label>
 
 			<label class="field field--check">
@@ -215,6 +222,7 @@
 	.field--check input { width: auto; }
 	.field--check span { text-transform: none; letter-spacing: 0; font-size: 0.88rem; color: #2a2524; }
 	.field-hint { text-transform: none; letter-spacing: 0; font-size: 0.74rem; color: #a33; font-style: italic; }
+	.field-hint--muted { color: #8a7f7c; }
 	.form-actions { display: flex; gap: 12px; margin-top: 8px; }
 	.btn-save { padding: 11px 28px; background: #4d2727; color: #fff; border: none; border-radius: 8px; font-size: 0.82rem; cursor: pointer; transition: background 0.2s; }
 	.btn-save:hover { background: #3d1f1f; }
