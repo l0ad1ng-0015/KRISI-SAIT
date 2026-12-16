@@ -69,7 +69,12 @@
 		description:
 			'Ментор психо-емоционални динамики в София — индивидуални сесии, обучения и групова работа.',
 		knowsAbout: ['Психотерапия', 'Хипнотерапия', 'Медитация', 'Личностно развитие'],
-		sameAs: ['https://www.facebook.com/KristinaDoychinovaTherapy', 'https://www.instagram.com/kristina_doychinova']
+		sameAs: [
+			'https://www.facebook.com/KristinaDoychinovaTherapy',
+			'https://www.instagram.com/kristina_doychinova',
+			'https://open.spotify.com/show/033Sgk4f8M40jun93qTTFr',
+			'https://youtube.com/@kristinabogdanova-doychino-lov'
+		]
 	});
 
 	onMount(() => {
@@ -180,6 +185,8 @@
 				<div class="footer__social">
 					<a href="https://www.facebook.com/KristinaDoychinovaTherapy" class="footer__social-link" target="_blank" rel="noopener noreferrer">Facebook</a>
 					<a href="https://www.instagram.com/kristina_doychinova" class="footer__social-link" target="_blank" rel="noopener noreferrer">Instagram</a>
+					<a href="https://open.spotify.com/show/033Sgk4f8M40jun93qTTFr" class="footer__social-link" target="_blank" rel="noopener noreferrer">Spotify</a>
+					<a href="https://youtube.com/@kristinabogdanova-doychino-lov" class="footer__social-link" target="_blank" rel="noopener noreferrer">YouTube</a>
 				</div>
 			</div>
 		</div>
